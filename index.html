@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grace &amp; Page — Christian Bookshop</title>
+  <meta name="description" content="Grace & Page Christian Bookshop: Bibles, devotionals, Christian verse boards, and engraved keychains." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="4" width="30" height="28" rx="4" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M18 4V32" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M18 11V23M13.5 15.5H22.5" stroke="#B68D40" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" id="shop-name">Grace &amp; Page</span>
+          <span class="brand-sub" id="shop-sub">Christian Books, Verse Boards &amp; Gifts</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="#shop" class="nav-cat-link active" data-nav-cat="all">All</a>
+        <a href="#shop" class="nav-cat-link" data-nav-cat="books">Books</a>
+        <a href="#shop" class="nav-cat-link" data-nav-cat="boards">Verse Boards</a>
+        <a href="#shop" class="nav-cat-link" data-nav-cat="keychains">Keychains</a>
+        <a href="#visit">Visit &amp; Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="open-cart-btn" class="cart-btn" aria-label="Open shopping basket">
+          <span>Basket</span>
+          <span id="cart-count" class="cart-count">0</span>
+        </button>
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav" hidden>
+      <a href="#shop" class="nav-cat-link active" data-nav-cat="all">All Items</a>
+      <a href="#shop" class="nav-cat-link" data-nav-cat="books">Books</a>
+      <a href="#shop" class="nav-cat-link" data-nav-cat="boards">Verse Boards</a>
+      <a href="#shop" class="nav-cat-link" data-nav-cat="keychains">Keychains</a>
+      <a href="#visit">Visit &amp; Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Simple Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">“Your word is a lamp to my feet.” — Psalm 119:105</p>
+          <h1>Christian Books, Verse Boards &amp; Meaningful Gifts</h1>
+          <p class="hero-lead">
+            Study Bibles, timeless devotionals, handcrafted Scripture wall plaques, and everyday Christian keychains—available for quick in-store pickup or local delivery.
+          </p>
+          <div class="hero-actions">
+            <a href="#shop" class="btn btn-primary" data-nav-cat="all">Browse the Shop</a>
+            <a href="#visit" class="btn btn-secondary">Hours &amp; Location</a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img src="assets/hero-bookshop.jpg" alt="Grace & Page Christian Bookshop interior with bookshelves and open Bible" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Simple Shop Catalog -->
+    <section id="shop" class="shop-section">
+      <div class="container">
+        <div id="book-grid" class="item-grid"></div>
+      </div>
+    </section>
+
+    <!-- Simple Visit & Contact -->
+    <section id="visit" class="visit-section">
+      <div class="container visit-grid">
+        <div class="info-card">
+          <h2>Visit Our Shop</h2>
+          <p class="visit-address"><strong>Address:</strong> <span id="shop-address"></span></p>
+          <p><strong>Phone:</strong> <a id="shop-phone" href="#"></a></p>
+          <p><strong>Email:</strong> <a id="shop-email" href="#"></a></p>
+          <ul id="shop-hours-list" class="hours-list"></ul>
+        </div>
+
+        <div class="info-card">
+          <h2>Send a Message or Special Order</h2>
+          <form id="contact-form" class="simple-form">
+            <input type="text" id="contact-name" required placeholder="Your name *" aria-label="Your name" />
+            <input type="text" id="contact-info" required placeholder="Email or phone *" aria-label="Email or phone" />
+            <textarea id="contact-msg" rows="3" required placeholder="Book request, church bulk order, custom verse board, or prayer note... *" aria-label="Message"></textarea>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <p id="contact-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Grace &amp; Page</strong> — Christian Bookshop &amp; Gifts</span>
+      <span>© <span id="year-now">2026</span> Grace &amp; Page</span>
+    </div>
+  </footer>
+
+  <!-- Item Detail Modal -->
+  <div id="item-modal" class="modal-backdrop" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button type="button" id="close-modal-btn" class="close-btn" aria-label="Close">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Basket Drawer -->
+  <div id="cart-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="cart-drawer" class="cart-drawer" hidden aria-label="Shopping Basket">
+    <div class="drawer-header">
+      <h3>Your Basket</h3>
+      <button type="button" id="close-cart-btn" class="close-btn" aria-label="Close basket">✕</button>
+    </div>
+
+    <div id="cart-items" class="cart-items"></div>
+
+    <div id="cart-footer" class="cart-footer" hidden>
+      <div class="fulfillment-toggle">
+        <label><input type="radio" name="fulfillment" value="pickup" checked /> Store Pickup (Free)</label>
+        <label><input type="radio" name="fulfillment" value="delivery" /> Delivery ($5, Free $50+)</label>
+      </div>
+      <div class="cart-totals">
+        <div><span>Subtotal</span><span id="cart-subtotal">$0.00</span></div>
+        <div><span>Fulfillment</span><span id="cart-shipping">Free</span></div>
+        <div class="grand-total"><span>Total</span><span id="cart-total">$0.00</span></div>
+      </div>
+      <form id="checkout-form" class="simple-form">
+        <input type="text" id="cust-name" required placeholder="Your name *" aria-label="Your name" />
+        <input type="text" id="cust-phone" required placeholder="Phone or email *" aria-label="Phone or email" />
+        <button type="submit" class="btn btn-primary btn-full">Reserve Order</button>
+      </form>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/books.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
